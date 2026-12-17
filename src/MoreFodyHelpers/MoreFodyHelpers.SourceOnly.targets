@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup Condition="'$(_MoreFodyHelpersTargetsImported)' != 'true'">
+    <_MoreFodyHelpersTargetsImported>true</_MoreFodyHelpersTargetsImported>
+    <DefineConstants>$(DefineConstants);MORE_FODY_HELPERS_SOURCE_ONLY</DefineConstants>
+    <PolySharpExcludeGeneratedTypes>$(PolySharpExcludeGeneratedTypes);System.Range</PolySharpExcludeGeneratedTypes>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MoreFodyHelpersPublic)' == 'true'">
+    <DefineConstants>$(DefineConstants);MORE_FODY_HELPERS_PUBLIC</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MoreFodyHelpersDisableCompile)' != 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)..\sources\MoreFodyHelpers\**\*.cs" Visible="false" />
+  </ItemGroup>
+</Project>

@@ -8,29 +8,39 @@
 
 ---
  - [Installation](#installation)
+ - [Configuration](#configuration)
  - [Usage](#usage)
- - [Example](#examples) 
+ - [Examples](#examples)
 ---
 
 ## Installation
-- Include the [`MoreFodyHelpers`](https://www.nuget.org/packages/MoreFodyHelpers) NuGet package to the weaver project.
 
-  ```XML
-  <PackageReference Include="MoreFodyHelpers" GeneratePathProperty="true" Version="..." />
-  ```
-- Add this code snippet to the csproj file of the NuGet package, **NOT** the weaver project.
-```XML
+Add `MoreFodyHelpers` to your Fody weaver project as a source-only development dependency. No extra targets or edits in the NuGet packaging project are required.
+
+```xml
+<PackageReference Include="MoreFodyHelpers" Version="..." />
+```
+
+## Configuration
+
+### Type visibility (`internal` / `public`)
+
+By default, all `MoreFodyHelpers` types are compiled as `internal` when consumed as a source-only package. Set `MoreFodyHelpersPublic` to `true` (or define `MORE_FODY_HELPERS_PUBLIC`) to expose them as `public`:
+
+```xml
 <PropertyGroup>
-  <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);IncludeReferences</TargetsForTfmSpecificContentInPackage>
+  <MoreFodyHelpersPublic>true</MoreFodyHelpersPublic>
 </PropertyGroup>
-<Target Name="IncludeReferences">
-  <ItemGroup>
-    <TfmSpecificPackageFile Include="$(OutputPath)\MoreFodyHelpers.dll" PackagePath="weaver" />
-  </ItemGroup>
-</Target>
+```
+
+### Package mode (`Source-Only` / `DLL`)
+
+`MoreFodyHelpers` packs as a source-only package by default (`MoreFodyHelpersSourceOnly=true`, defining `MORE_FODY_HELPERS_SOURCE_ONLY`). To build and pack a standard assembly package instead:
+
+```powershell
+dotnet pack -c Release -p:MoreFodyHelpersSourceOnly=false
 ```
 
 ## Usage
 
 ## Examples
-

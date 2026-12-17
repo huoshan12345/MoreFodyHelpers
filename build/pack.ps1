@@ -11,8 +11,8 @@ $sln = [io.path]::combine($rootDir, "MoreFodyHelpers.slnx")
 
 $pkgPath = [io.path]::combine($buildDir, "*.nupkg")
 $snupkgPath = [io.path]::combine($buildDir, "*.snupkg")
-Remove-Item $pkgPath
-Remove-Item $snupkgPath
+Remove-Item $pkgPath -ErrorAction SilentlyContinue
+Remove-Item $snupkgPath -ErrorAction SilentlyContinue
 
 $verPath = ([io.path]::combine($buildDir, "pkg.version"))
 $ver = Get-Content -Path $verPath
@@ -35,7 +35,6 @@ if ([string]::IsNullOrEmpty($ver)) {
 $command = @'
 dotnet pack $sln `
 --nologo -v q -c Release `
---include-symbols -p:SymbolPackageFormat=snupkg `
 --output $buildDir -p:PackageVersion=$ver
 '@
 

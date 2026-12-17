@@ -2,9 +2,42 @@
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;</TargetFrameworks>
     <RootNamespace></RootNamespace>
+    <MoreFodyHelpersSourceOnly Condition="'$(MoreFodyHelpersSourceOnly)' == ''">true</MoreFodyHelpersSourceOnly>
+    <MoreFodyHelpersPublic Condition="'$(MoreFodyHelpersPublic)' == '' and '$(MoreFodyHelpersSourceOnly)' != 'true'">true</MoreFodyHelpersPublic>
+    <MoreFodyHelpersPublic Condition="'$(MoreFodyHelpersPublic)' == ''">false</MoreFodyHelpersPublic>
   </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MoreFodyHelpersPublic)' == 'true'">
+    <DefineConstants>$(DefineConstants);MORE_FODY_HELPERS_PUBLIC</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MoreFodyHelpersSourceOnly)' == 'true'">
+    <DefineConstants>$(DefineConstants);MORE_FODY_HELPERS_SOURCE_ONLY</DefineConstants>
+    <PolySharpExcludeGeneratedTypes>$(PolySharpExcludeGeneratedTypes);System.Range</PolySharpExcludeGeneratedTypes>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>MoreFodyHelpers.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="FodyHelpers" />
-    <PackageReference Include="PolySharp" PrivateAssets="all" />
+    <PackageReference Include="PolySharp" PrivateAssets="none" IncludeAssets="all" Condition="'$(MoreFodyHelpersSourceOnly)' == 'true'" />
+    <PackageReference Include="PolySharp" PrivateAssets="all" Condition="'$(MoreFodyHelpersSourceOnly)' != 'true'" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MoreFodyHelpersSourceOnly)' == 'true'">
+    <None Include="MoreFodyHelpers\**\*.cs" Pack="true" PackagePath="sources\MoreFodyHelpers" Visible="false" />
+    <None Include="MoreFodyHelpers.SourceOnly.targets" Pack="true" PackagePath="build\MoreFodyHelpers.targets" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MoreFodyHelpersSourceOnly)' != 'true'">
+    <None Include="MoreFodyHelpers.targets" Pack="true" PackagePath="build\" />
   </ItemGroup>
 </Project>
